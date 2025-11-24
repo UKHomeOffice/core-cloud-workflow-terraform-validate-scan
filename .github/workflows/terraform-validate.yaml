@@ -1,0 +1,31 @@
+name: Terraform Validate Reusable Workflow
+
+on:
+  workflow_call:
+    inputs:
+      working_directory:
+        description: 'Directory to validate'
+        required: false
+        default: '.'
+        type: string
+
+jobs:
+  validate:
+    name: Validate Terraform
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ~1.7.0
+
+      - name: Terraform Init
+        working-directory: ${{ inputs.working_directory }}
+        run: terraform init
+
+      - name: Terraform Validate
+        working-directory: ${{ inputs.working_directory }}
+        run: terraform validate
